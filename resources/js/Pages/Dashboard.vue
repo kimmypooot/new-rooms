@@ -3,8 +3,8 @@ import { computed, ref } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import DashboardBanner from '@/Components/Admin/DashboardBanner.vue';
-import Icon from '@/Components/UI/Icon.vue';
-import EmptyState from '@/Components/UI/EmptyState.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
 
 defineProps({
     generatedAt: { type: String, required: true },

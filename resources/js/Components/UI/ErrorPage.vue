@@ -1,5 +1,5 @@
 <script setup>
-import Button from './Button.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
 
 /**
  * Shared full-page presentation for 403/404/419/429/500/503 — kept

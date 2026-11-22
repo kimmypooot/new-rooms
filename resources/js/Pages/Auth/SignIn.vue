@@ -1,8 +1,8 @@
 <script setup>
 import { computed } from 'vue';
 import { Head, usePage } from '@inertiajs/vue3';
-import Alert from '@/Components/Feedback/Alert.vue';
-import Button from '@/Components/UI/Button.vue';
+import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
 import { useBranding } from '@/Composables/useBranding';
 
 // ROOMS has no sign-in form: staff open it from IMIS. Refused sign-ins and

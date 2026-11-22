@@ -1,5 +1,5 @@
 <script setup>
-import Alert from './Alert.vue';
+import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
 
 /**
  * What the last CSV import did, from the `import` flash: how many rows were

@@ -1,10 +1,10 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
-import Icon from '../UI/Icon.vue';
-import UserAvatar from '../UI/UserAvatar.vue';
-import Modal from '../Feedback/Modal.vue';
-import Button from '../UI/Button.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
+import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
+import Modal from '@cscro8/ui/Components/Feedback/Modal.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
 import { firstName, useSplash } from '../../Composables/useSplash';
 
 /**

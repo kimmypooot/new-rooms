@@ -1,5 +1,5 @@
 <script setup>
-import Icon from './Icon.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
 
 /**
  * A column header that sorts the list: click to sort by it, again to reverse.
