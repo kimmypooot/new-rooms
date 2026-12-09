@@ -1,6 +1,7 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { usePage } from '@inertiajs/vue3';
+import { focusFirstErrorAfterInvalidSubmits } from '@cscro8/ui/Utils/focusFirstError.js';
 import AppShell from '@cscro8/ui/Layouts/AppShell.vue';
 import UserMenu from '../Components/Navigation/UserMenu.vue';
 import AppFooter from '../Components/Navigation/AppFooter.vue';
@@ -8,6 +9,10 @@ import ModuleSearch from '../Components/Navigation/ModuleSearch.vue';
 import AboutDialog from '../Components/Navigation/AboutDialog.vue';
 import SessionTimeoutDialog from '../Components/Feedback/SessionTimeoutDialog.vue';
 import { useBranding } from '../Composables/useBranding';
+
+let removeErrorFocus = null;
+onMounted(() => (removeErrorFocus = focusFirstErrorAfterInvalidSubmits()));
+onBeforeUnmount(() => removeErrorFocus?.());
 
 /**
  * The staff shell: the shared AppShell (@cscro8/ui) that IMIS runs on, filled

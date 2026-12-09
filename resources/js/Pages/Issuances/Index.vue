@@ -14,6 +14,8 @@ import Select from '@cscro8/ui/Components/Forms/Select.vue';
 import Textarea from '@cscro8/ui/Components/Forms/Textarea.vue';
 import TextInput from '@cscro8/ui/Components/Forms/TextInput.vue';
 import FormGroup from '@cscro8/ui/Components/Forms/FormGroup.vue';
+import ErrorSummary from '@cscro8/ui/Components/Feedback/ErrorSummary.vue';
+import { useUnsavedChanges } from '@cscro8/ui/Composables/useUnsavedChanges.js';
 import FileInput from '@cscro8/ui/Components/Forms/FileInput.vue';
 import { confirm } from '@cscro8/ui/Composables/useDialog.js';
 import { useAuthorization } from '@/Composables/useAuthorization';
@@ -34,6 +36,8 @@ const filters = useListFilters(props.category.path, { search: props.filters.sear
 const editing = ref(null);
 const formOpen = ref(false);
 const form = useForm({ title: '', issued_on: '', file: null });
+
+useUnsavedChanges(form);
 
 const openForm = (issuance = null) => {
     editing.value = issuance;
@@ -129,15 +133,13 @@ const remove = async (issuance) => {
 
         <Modal v-if="canEdit" :open="formOpen" :title="editing ? 'Edit issuance' : 'Add new issuance'" :tone="editing ? 'primary' : 'success'" icon="documentText" size="lg" @close="formOpen = false">
             <form id="issuance-form" class="space-y-4" @submit.prevent="saveForm">
-                <div>
-                    <label for="issuance-title" class="mb-1 block text-sm font-medium text-text">Title</label>
+                <ErrorSummary :errors="form.errors" />
+                <FormGroup id="issuance-title" label="Title" :error="form.errors.title">
                     <Textarea id="issuance-title" v-model="form.title" :rows="3" :invalid="!!form.errors.title" />
-                    <p v-if="form.errors.title" class="mt-1 text-sm text-danger">{{ form.errors.title }}</p>
-                </div>
-                <div>
-                    <TextInput id="issuance-issued-on" v-model="form.issued_on" type="date" label="Date issued" required :invalid="!!form.errors.issued_on" />
-                    <p v-if="form.errors.issued_on" class="mt-1 text-sm text-danger">{{ form.errors.issued_on }}</p>
-                </div>
+                </FormGroup>
+                <FormGroup id="issuance-issued-on" label="Date issued" required :error="form.errors.issued_on">
+                    <TextInput id="issuance-issued-on" v-model="form.issued_on" type="date" :invalid="!!form.errors.issued_on" />
+                </FormGroup>
                 <FormGroup
                     id="issuance-file"
                     label="PDF file"

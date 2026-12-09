@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#2A338F">
 
+    {{-- Apply the remembered appearance before first paint (see useTheme.js). --}}
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('rooms-theme');
+                var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
+
     <title inertia>{{ config('app.name', 'ROOMS') }}</title>
     <meta name="description" content="Regional Office Orders and Memoranda Management System of the Civil Service Commission Regional Office VIII.">
 
