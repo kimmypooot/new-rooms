@@ -33,16 +33,26 @@ class Modules
     }
 
     /**
-     * The sidebar for a role, in the shape SidebarNav takes.
+     * The sidebar for a role, in the shape SidebarNav takes: the dashboard and
+     * search, then the issuance categories grouped under "Issuances".
      *
-     * @return list<array{label: string, href: string, icon: string}>
+     * @return list<array<string, mixed>>
      */
     public static function navigation(UserRole $role): array
     {
-        return array_values(array_map(
-            fn (array $page): array => ['label' => $page['label'], 'href' => $page['path'], 'icon' => $page['icon']],
-            self::pages(),
-        ));
+        $leaf = fn (array $page): array => ['label' => $page['label'], 'href' => $page['path'], 'icon' => $page['icon']];
+        $pages = self::pages();
+
+        return [
+            $leaf($pages['dashboard']),
+            $leaf($pages['search']),
+            [
+                'group' => 'Issuances',
+                'icon' => 'documentText',
+                'static' => true,
+                'items' => array_values(array_map($leaf, array_diff_key($pages, ['dashboard' => 1, 'search' => 1]))),
+            ],
+        ];
     }
 
     /**

@@ -23,7 +23,7 @@ class ModulesTest extends TestCase
             ->get('/dashboard')
             ->assertInertia(fn ($page) => $page
                 ->component('Dashboard')
-                ->has('navigation', 9)
+                ->has('navigation', 3)
                 ->has('categories', 7)
                 ->where('total', 3)
                 ->where('categories.4.count', 2)
