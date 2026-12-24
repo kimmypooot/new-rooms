@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Uploaded office documents, compiled views and hosting placeholder stay on the server only
+/storage/app/
+/storage/framework/views/*.php
+/public/default.php
