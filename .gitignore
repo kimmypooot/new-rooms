@@ -27,5 +27,6 @@ Homestead.yaml
 Thumbs.db
 
 # Uploaded office documents, compiled views and hosting placeholder stay on the server only
-/storage/app/
+/storage/app/*
+!/storage/app/public/
 /public/default.php

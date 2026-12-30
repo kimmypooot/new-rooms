@@ -71,7 +71,7 @@ const rings = [
                             :stroke-dashoffset="ring.offset"
                         />
                     </svg>
-                    <img :src="brand.logo" alt="" class="imis-tr__logo" />
+                    <img :src="'/storage/emblems/rooms.svg'" alt="" class="imis-tr__logo" style="padding: 0" />
                 </div>
 
                 <div class="imis-tr__msg"><span v-if="splash.lead" class="imis-tr__lead">{{ splash.lead }}</span> {{ splash.title || 'Please wait' }}</div>
