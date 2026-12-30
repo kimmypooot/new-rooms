@@ -25,6 +25,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias(['module' => EnsureModuleAccess::class]);
 
+        // Called by IMIS server-to-server; the `sid` is its credential.
+        $middleware->validateCsrfTokens(except: ['sso/logout']);
+
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/dashboard');
     })
